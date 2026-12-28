@@ -44,7 +44,7 @@ export default function EHSAIPage() {
         <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px]" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: "EHS / AI" }]} />
+          <Breadcrumb items={[{ label: "Solutions" }]} />
 
           <div className="max-w-3xl mb-16">
             <Badge

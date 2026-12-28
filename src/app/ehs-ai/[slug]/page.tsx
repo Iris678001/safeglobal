@@ -77,7 +77,7 @@ export default async function ServicePage({
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb
             items={[
-              { label: "EHS / AI", href: "/ehs-ai" },
+              { label: "Solutions", href: "/ehs-ai" },
               { label: service.title },
             ]}
           />

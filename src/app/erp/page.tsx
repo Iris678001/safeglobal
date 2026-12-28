@@ -241,7 +241,7 @@ export default function ERPPage() {
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[120px]" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: "Solutions", href: "/ehs-ai" }, { label: "ERP Platform" }]} />
+          <Breadcrumb items={[{ label: "ERP Platform" }]} />
 
           <div className="max-w-3xl">
             <Badge

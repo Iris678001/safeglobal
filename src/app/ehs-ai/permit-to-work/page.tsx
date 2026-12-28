@@ -1,15 +1,28 @@
 import React from 'react';
 import Image from 'next/image';
+import Breadcrumb from '@/components/safe-global/Breadcrumb';
 import styles from './page.module.css';
 
 export const metadata = {
   title: 'Permit to Work & LOTO Integration | Safeglobal EHS AI',
   description: 'Digital permit workflows with real-time clash detection, mobile contractor approvals, and geo-fenced active permits for next-generation facility safety.',
+  openGraph: {
+    title: 'Permit to Work & LOTO Integration | Safeglobal EHS AI',
+    description: 'Digital permit workflows with real-time clash detection, mobile contractor approvals, and geo-fenced active permits for next-generation facility safety.',
+  },
 };
 
 export default function PermitToWorkPage() {
   return (
     <div className={styles.container}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left mb-4">
+        <Breadcrumb
+          items={[
+            { label: 'Solutions', href: '/ehs-ai' },
+            { label: 'Permit to Work' },
+          ]}
+        />
+      </div>
       <header className={styles.heroSection}>
         <div className={styles.badge}>Next-Gen EHS Module</div>
         <h1 className={styles.title}>Intelligent Permit to Work</h1>

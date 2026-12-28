@@ -18,6 +18,7 @@ import {
   LineChart
 } from 'lucide-react';
 import Link from 'next/link';
+import Breadcrumb from '@/components/safe-global/Breadcrumb';
 
 export default function UAEInvoicingReadinessPage() {
   // Animation variants
@@ -26,7 +27,7 @@ export default function UAEInvoicingReadinessPage() {
     visible: { 
       opacity: 1, 
       y: 0,
-      transition: { duration: 0.6, ease: "easeOut" }
+      transition: { duration: 0.6, ease: "easeOut" as const }
     }
   };
 
@@ -111,7 +112,8 @@ export default function UAEInvoicingReadinessPage() {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMTQsIDE2NSwgMjMzLCAwLjA1KSIvPjwvc3ZnPg==')] opacity-50" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-14 pb-24">
+        <Breadcrumb items={[{ label: "UAE E-Invoicing" }]} />
         {/* Hero Section */}
         <motion.div 
           initial="hidden"

@@ -17,20 +17,24 @@ import {
 export const metadata: Metadata = {
   title: "EHS Management Platform | Safeglobal",
   description: "Proactively manage environmental, health, and safety risks with a unified platform natively integrated with SAP S/4HANA.",
+  openGraph: {
+    title: "EHS Management Platform | Safeglobal",
+    description: "Proactively manage environmental, health, and safety risks with a unified platform natively integrated with SAP S/4HANA.",
+  },
 };
 
 export default function EHSManagementOverview() {
   return (
     <div className="min-h-screen pb-20">
       {/* ─── Hero Section ──────────────────────────────────────────────────── */}
-      <section className="relative py-20 lg:py-28 overflow-hidden bg-background">
+      <section className="relative py-16 lg:py-24 overflow-hidden bg-background">
         <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-safeglobal/5 rounded-full blur-[150px]" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-sky-500/5 rounded-full blur-[120px]" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb
             items={[
-              { label: "EHS / AI", href: "/ehs-ai" },
+              { label: "Solutions", href: "/ehs-ai" },
               { label: "EHS Management Platform" },
             ]}
           />

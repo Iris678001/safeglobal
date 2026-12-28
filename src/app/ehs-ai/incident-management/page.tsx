@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import Breadcrumb from "@/components/safe-global/Breadcrumb";
 import {
   ArrowRight,
   ShieldAlert,
@@ -49,7 +50,13 @@ export default function IncidentManagementPage() {
       <div className="absolute top-0 left-0 w-full h-[600px] bg-gradient-to-b from-sky-500/10 via-background to-background pointer-events-none" />
       <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-sky-500/5 rounded-full blur-[120px] pointer-events-none" />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16 lg:pt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-10 lg:pt-14">
+        <Breadcrumb
+          items={[
+            { label: "Solutions", href: "/ehs-ai" },
+            { label: "Incident Management" },
+          ]}
+        />
         
         {/* Hero Section */}
         <div className="text-center max-w-4xl mx-auto mb-20">

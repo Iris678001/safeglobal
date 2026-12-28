@@ -28,6 +28,11 @@ export const metadata: Metadata = {
     "AI risk management",
     "EHS software",
   ],
+  openGraph: {
+    title: "AI-Powered Risk Management — Safeglobal",
+    description:
+      "Transform workplace safety with dynamic risk matrices, intelligent Job Safety Analysis (JSA), and predictive risk modeling.",
+  },
 };
 
 export default function RiskManagementPage() {
@@ -65,7 +70,7 @@ export default function RiskManagementPage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb 
             items={[
-              { label: "EHS / AI", href: "/ehs-ai" },
+              { label: "Solutions", href: "/ehs-ai" },
               { label: "Risk Management" }
             ]} 
           />
