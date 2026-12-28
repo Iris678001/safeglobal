@@ -27,11 +27,11 @@ export default function ClientMarquee() {
       {/* Title */}
       <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10">
         <div className="inline-flex items-center justify-center gap-4">
-          <div className="h-[2px] w-8 sm:w-12 bg-gradient-to-r from-transparent to-sky-500/60" />
+          <div className="h-[2px] w-8 sm:w-12 bg-gradient-to-r from-transparent to-safeglobal/60" />
           <p className="text-[10px] sm:text-xs text-slate-600 uppercase tracking-[0.25em] font-bold drop-shadow-sm">
             Trusted by industry leaders
           </p>
-          <div className="h-[2px] w-8 sm:w-12 bg-gradient-to-l from-transparent to-sky-500/60" />
+          <div className="h-[2px] w-8 sm:w-12 bg-gradient-to-l from-transparent to-safeglobal/60" />
         </div>
       </div>
 
@@ -44,7 +44,7 @@ export default function ClientMarquee() {
             <div className="relative w-full h-full flex items-center justify-center">
               <Image
                 src={logo.src}
-                alt={logo.name}
+                alt={logo.name.startsWith("Picture") ? "Client logo" : logo.name}
                 width={150}
                 unoptimized={true}
                 height={80}
