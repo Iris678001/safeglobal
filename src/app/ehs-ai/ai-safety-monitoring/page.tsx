@@ -181,30 +181,30 @@ export default function AISafetyMonitoringPage() {
               </div>
 
               {/* Quick Telemetry KPI Badges */}
-              <div className="mt-10 pt-6 border-t border-[#222730] grid grid-cols-3 gap-4">
+              <div className="mt-10 pt-6 border-t border-[#222730] grid grid-cols-3 gap-2 sm:gap-4">
                 <div>
-                  <p className="text-2xl sm:text-3xl font-mono font-bold text-white">18<span className="text-safeglobal text-lg">ms</span></p>
-                  <p className="text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Edge Inference</p>
+                  <p className="text-xl sm:text-3xl font-mono font-bold text-white">18<span className="text-safeglobal text-base sm:text-lg">ms</span></p>
+                  <p className="text-[10px] sm:text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Edge Inference</p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-mono font-bold text-white">99.6<span className="text-safeglobal text-lg">%</span></p>
-                  <p className="text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Precision mAP</p>
+                  <p className="text-xl sm:text-3xl font-mono font-bold text-white">99.6<span className="text-safeglobal text-base sm:text-lg">%</span></p>
+                  <p className="text-[10px] sm:text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Precision mAP</p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-mono font-bold text-white">100<span className="text-safeglobal text-lg">%</span></p>
-                  <p className="text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Hardware Agnostic</p>
+                  <p className="text-xl sm:text-3xl font-mono font-bold text-white">100<span className="text-safeglobal text-base sm:text-lg">%</span></p>
+                  <p className="text-[10px] sm:text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Hardware Agnostic</p>
                 </div>
               </div>
             </div>
 
             {/* Industrial Viewport: Live Detection Feed */}
             <div className="lg:col-span-6 border border-[#222730] bg-[#0e1117] p-3">
-              <div className="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-[#222730] text-xs font-mono text-neutral-400">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-neutral-200 font-semibold uppercase">LIVE_OPTICAL_FEED // REFINERY_BAY_04</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2.5 mb-2 border-b border-[#222730] text-[10px] sm:text-xs font-mono text-neutral-400">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                  <span className="text-neutral-200 font-semibold uppercase truncate">LIVE_OPTICAL_FEED // REFINERY_BAY_04</span>
                 </div>
-                <span className="text-[11px] text-neutral-500">RTSP: 1080p @ 30fps</span>
+                <span className="text-[10px] sm:text-[11px] text-neutral-500 shrink-0">1080p @ 30fps</span>
               </div>
 
               <div className="relative aspect-[4/3] w-full border border-[#222730] bg-[#07090d] overflow-hidden">
@@ -216,23 +216,23 @@ export default function AISafetyMonitoringPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10]/80 via-transparent to-transparent pointer-events-none" />
 
                 {/* Technical HUD Overlay Watermark */}
-                <div className="absolute top-3 left-3 px-2 py-1 bg-[#0a0c10]/85 border border-[#222730] font-mono text-[10px] text-neutral-300">
+                <div className="hidden sm:block absolute top-3 left-3 px-2 py-1 bg-[#0a0c10]/85 border border-[#222730] font-mono text-[10px] text-neutral-300">
                   <span>DETECTED OBJECTS: 3 WORKERS [ALL COMPLIANT]</span>
                 </div>
-                <div className="absolute top-3 right-3 px-2 py-1 bg-emerald-950/80 border border-emerald-700/60 font-mono text-[10px] text-emerald-400">
+                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2 py-1 bg-emerald-950/80 border border-emerald-700/60 font-mono text-[9px] sm:text-[10px] text-emerald-400">
                   <span>SAFETY INTERLOCK: NORMAL</span>
                 </div>
 
-                <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center text-[10px] font-mono text-neutral-400 px-2 py-1 bg-[#0a0c10]/90 border border-[#222730]">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 flex flex-wrap justify-between items-center gap-1 text-[9px] sm:text-[10px] font-mono text-neutral-400 px-2 py-1 bg-[#0a0c10]/90 border border-[#222730]">
                   <span>LATENCY: 14.8ms</span>
-                  <span>TENSORRT_MODEL: YOLOv10-X-FP16</span>
-                  <span>TIME: 11:24:08 UTC</span>
+                  <span className="hidden sm:inline">TENSORRT_MODEL: YOLOv10-X-FP16</span>
+                  <span>11:24:08 UTC</span>
                 </div>
               </div>
 
-              <div className="mt-2.5 px-2 flex justify-between items-center text-[11px] font-mono text-neutral-400">
+              <div className="mt-2.5 px-2 flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-[11px] font-mono text-neutral-400">
                 <span>STATUS: ACTIVE STREAM</span>
-                <span className="text-neutral-200">FACIAL DE-IDENTIFICATION: ACTIVE</span>
+                <span className="text-neutral-200">DE-IDENTIFICATION: ACTIVE</span>
               </div>
             </div>
           </div>

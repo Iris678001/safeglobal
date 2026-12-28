@@ -336,7 +336,7 @@ export default function Header() {
               <img
                 src="/logo.png"
                 alt="Company Logo"
-                className="h-16 w-auto object-contain scale-[1.35] origin-left"
+                className="h-12 sm:h-14 lg:h-16 w-auto object-contain scale-[1.15] sm:scale-[1.3] origin-left"
                 onError={(e) => {
                   // Fallback: hide the broken image and show the placeholder icon
                   const target = e.currentTarget;
@@ -451,7 +451,7 @@ export default function Header() {
                 <Menu className="w-5 h-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="bg-[#0e1117] border-[#222730] text-neutral-100 w-80">
+            <SheetContent side="right" className="bg-[#0e1117] border-[#222730] text-neutral-100 w-[85vw] max-w-xs">
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <div className="flex flex-col gap-1 mt-8 max-h-[calc(100vh-8rem)] overflow-y-auto scrollbar-thin">
                 {navLinks.map((link) => (
@@ -470,11 +470,18 @@ export default function Header() {
                     <span className="text-sm text-neutral-400">Appearance</span>
                     <ThemeToggle />
                   </div>
-                  <Button className="w-full bg-safeglobal hover:bg-safeglobal-dark text-white rounded-none border border-safeglobal" asChild>
-                    <Link href="/contact">Request Demo</Link>
+                  <Button
+                    className="w-full bg-safeglobal hover:bg-safeglobal-dark text-white rounded-none border border-safeglobal"
+                    asChild
+                  >
+                    <Link href="/contact" onClick={() => setMobileOpen(false)}>Request Demo</Link>
                   </Button>
-                  <Button variant="outline" className="w-full border-[#222730] text-neutral-300 hover:bg-[#161a22] rounded-none" asChild>
-                    <Link href="/contact">Get Consultation</Link>
+                  <Button
+                    variant="outline"
+                    className="w-full border-[#222730] text-neutral-300 hover:bg-[#161a22] rounded-none"
+                    asChild
+                  >
+                    <Link href="/contact" onClick={() => setMobileOpen(false)}>Get Consultation</Link>
                   </Button>
                 </div>
               </div>

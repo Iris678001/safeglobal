@@ -128,7 +128,7 @@ export default function UAEInvoicingReadinessPage() {
 
           <motion.h1 
             variants={fadeIn}
-            className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-tight"
+            className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 sm:mb-8 leading-tight"
           >
             UAE E-Invoicing
             <br />

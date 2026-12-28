@@ -407,7 +407,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden bg-background"
+      className="relative min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-5rem)] flex items-center overflow-hidden bg-background"
     >
       <div className="absolute inset-0 z-0">
         <video 
@@ -422,7 +422,7 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-32">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           
           {/* Left Column - Text Content */}
@@ -434,10 +434,10 @@ export default function HeroSection() {
               className="space-y-6 w-full"
             >
               <DynamicNewsBanner />
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1]">
-                <span className="whitespace-nowrap" style={{ fontFamily: 'var(--font-playfair)' }}>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.12] break-words">
+                <span className="sm:whitespace-nowrap" style={{ fontFamily: 'var(--font-playfair)' }}>
                   <span className="text-gradient">Customized</span>{" "}
-                  <span className="text-gray-500 dark:text-gray-400 font-extrabold drop-shadow-sm whitespace-nowrap">AI Solutions,</span>
+                  <span className="text-gray-500 dark:text-gray-400 font-extrabold drop-shadow-sm sm:whitespace-nowrap">AI Solutions,</span>
                 </span>
                 <br />
                 <span className="text-[#0073CF] dark:text-[#3B82F6]" style={{ fontFamily: 'var(--font-playfair)' }}>Total Digital Transformation</span>
