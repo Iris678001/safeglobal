@@ -346,7 +346,7 @@ export default function Header() {
                 }}
               />
               <div
-                className="w-12 h-12 rounded-lg bg-gradient-to-br from-safeglobal to-teal-500 items-center justify-center shadow-lg shadow-safeglobal/20 group-hover:shadow-safeglobal/40 transition-shadow hidden"
+                className="w-12 h-12 rounded-lg bg-safeglobal items-center justify-center shadow-lg shadow-safeglobal/20 group-hover:shadow-safeglobal/40 transition-shadow hidden"
                 style={{ display: 'none' }}
               >
                 <Shield className="w-6 h-6 text-white" />

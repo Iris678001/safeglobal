@@ -1,252 +1,526 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Target,
-  Eye,
-  Shield,
-  Zap,
-  Users,
-  TrendingUp,
-  ArrowRight,
-} from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import Breadcrumb from "@/components/safe-global/Breadcrumb";
+import {
+  ArrowRight,
+  Shield,
+  CheckCircle2,
+  Cpu,
+  Layers,
+  Activity,
+  Zap,
+  Server,
+  Radio,
+  FileText,
+  Factory,
+  Flame,
+  HardHat,
+  Truck,
+  HeartPulse,
+  Pickaxe,
+  Building2,
+  Database,
+  Sliders,
+  Eye,
+} from "lucide-react";
 
-const values = [
+// ─── 4 Unified Product Pillars ───────────────────────────────────────────────
+const platformPillars = [
   {
-    id: "01",
-    title: "Safety Without Compromise",
+    code: "PIL-01",
+    title: "Edge Computer Vision (Vision-AI-OS)",
+    tag: "REAL-TIME PERCEPTION",
     description:
-      "Every decision, every algorithm, every product is built with one principle: zero tolerance for preventable harm. We believe safety is a fundamental human right in the workplace.",
+      "Transforms existing CCTV and IP camera networks into proactive hazard detection engines without cloud bandwidth overhead.",
+    modules: [
+      "Multi-Class PPE & Gear Verification (Hard hats, Hi-Vis, eyewear, harnesses)",
+      "3D Spatial Geofencing & Polygonal Hazardous Zone Boundaries",
+      "Markerless Ergonomics & Biomechanical Posture Scoring (RULA / REBA)",
+      "Industrial Vehicle Telemetry, Forklift Trajectories & Collision Cones",
+      "Surface Anomaly Detection (Spills, blocked emergency egress, early smoke)",
+      "Access Control & Turnstile Gate Vision Verification (Wiegand / OSDP)",
+    ],
   },
   {
-    id: "02",
-    title: "Innovation at Speed",
+    code: "PIL-02",
+    title: "Comprehensive EHS Management Suite",
+    tag: "INCIDENT & RISK WORKFLOWS",
     description:
-      "We push the boundaries of AI and IoT to deliver breakthrough capabilities faster than the risks evolve. Our engineering moves at the speed of modern industry.",
+      "Digitizes environmental health, safety, and compliance workflows with automated root-cause analysis and instant regulatory reporting.",
+    modules: [
+      "Mobile Incident Reporting with Offline Mode & GPS Evidence Capture",
+      "AI-Powered Root Cause Analysis (5 Whys & Fishbone Frameworks)",
+      "Automated CAPA Tracking, Escalation & Supervisor Verification",
+      "Digital Permit to Work (PTW) with Clash Detection & LOTO Verification",
+      "Dynamic 5x5 Risk Matrices & Automated Job Safety Analysis (JSA / JHA)",
+      "Process Safety Management (PSM) & Digital Management of Change (MOC)",
+    ],
   },
   {
-    id: "03",
-    title: "Human-Centered Design",
+    code: "PIL-03",
+    title: "Cloud-Native Enterprise ERP Platform",
+    tag: "UNIFIED OPERATIONS",
     description:
-      "Technology should empower people, not overwhelm them. Our solutions are designed by safety professionals for real workers operating in real, challenging conditions.",
+      "Hybrid enterprise resource planning unifying core financials, supply chain, and workforce operations with seamless corporate ledger sync.",
+    modules: [
+      "Financial Management (Multi-Currency General Ledger, AP/AR, Tax Engine)",
+      "Supply Chain & Multi-Warehouse WMS with Barcode / RFID Integration",
+      "HR & Workforce Management (Global Payroll, Attendance, Performance LMS)",
+      "Enterprise Asset Management (Fixed Assets, Depreciation, PM Schedules)",
+      "Project Costing, Resource Allocation & Earned Value Analytics",
+      "Manufacturing MRP (Bill of Materials, Work Orders, Shop Floor QC)",
+    ],
   },
   {
-    id: "04",
-    title: "Measurable Impact",
+    code: "PIL-04",
+    title: "IIoT Sensor Fusion & Connected Worker",
+    tag: "TELEMETRY & HARDWARE INTERLOCKS",
     description:
-      "Every feature ties back to quantifiable safety improvements. We measure our ultimate success not in lines of code, but in lives protected and incidents prevented.",
+      "Integrates multi-gas monitors, environmental telemetry, and industrial control systems for deterministic emergency intervention.",
+    modules: [
+      "Universal Sensor Hub Supporting 1000+ Device Types (Gas, Temp, Acoustic)",
+      "Connected Worker Wearables (Smart Helmets, Biometric Fatigue Indicators)",
+      "Direct PLC / SCADA Machine Interlocks & Perimeter E-Stops (< 45ms)",
+      "Multi-Channel Actuation (Audio Sirens, Warning Strobes, Mobile Push)",
+      "Predictive Sensor Calibration & False Alarm Suppression",
+      "2D/3D Geospatial Facility Hazard Heatmaps with 30-Second Refresh",
+    ],
   },
 ];
 
-
-
-const differentiators = [
+// ─── 4 Foundational Operating Principles ─────────────────────────────────────
+const operatingPrinciples = [
   {
-    label: "AI-First Architecture",
-    desc: "Not bolted-on AI — built from the ground up with machine learning at the core of every safety decision.",
+    number: "01",
+    title: "Zero Compromise on Human Life",
+    summary:
+      "Safety is not a quarterly compliance checkbox; it is a fundamental human right. Every perception model, sensor pipeline, and edge trigger is engineered with zero tolerance for preventable harm.",
   },
   {
-    label: "Real-Time at Scale",
-    desc: "Process millions of data points per second across thousands of zones with sub-second alert latency.",
+    number: "02",
+    title: "Edge-First Worker Privacy",
+    summary:
+      "We believe safety intelligence must respect worker dignity. Safeglobal executes 100% on-premise local inference with automated facial and license plate de-identification at the edge.",
   },
   {
-    label: "Regulatory Intelligence",
-    desc: "Built-in compliance engine that tracks 200+ global safety standards and auto-updates as regulations change.",
+    number: "03",
+    title: "Hardware-Agnostic Interoperability",
+    summary:
+      "No proprietary hardware lock-in. Our software layers over any existing CCTV, IP camera, SCADA PLC, and SAP/ERP systems via open protocols (ONVIF, RTSP, OPC-UA, Modbus, REST).",
+  },
+  {
+    number: "04",
+    title: "Scientific Rigor & Zero Hallucinations",
+    summary:
+      "Industrial environments demand absolute predictability. Our models are trained on heavy-industry telemetry, delivering sub-second edge response and zero false-positive suppression.",
+  },
+];
+
+// ─── Supported Industry Environments ─────────────────────────────────────────
+const industryEnvironments = [
+  {
+    icon: Factory,
+    name: "Manufacturing & Assembly",
+    hazards: "Machine guarding, robotic cell perimeters, ergonomic repetitive strain, automated LOTO verification.",
+  },
+  {
+    icon: Flame,
+    name: "Chemical Processing",
+    hazards: "Sub-second toxic gas detection, chemical segregation validation, automated EPA compliance, rapid spill containment.",
+  },
+  {
+    icon: HardHat,
+    name: "Construction & Infrastructure",
+    hazards: "Crane perimeter fall detection, heavy equipment proximity alerts, geotechnical trench monitoring, digital PTW.",
+  },
+  {
+    icon: Zap,
+    name: "Oil & Gas Operations",
+    hazards: "Explosive atmosphere monitoring, hot work validation, real-time confined space tracking, refinery safety interlocks.",
+  },
+  {
+    icon: HeartPulse,
+    name: "Healthcare & Clinical",
+    hazards: "Staff violence prevention, biohazard disposal compliance, patient lift mechanics vision AI, radiation dosimetry.",
+  },
+  {
+    icon: Truck,
+    name: "Logistics & Warehousing",
+    hazards: "Forklift collision cones, pedestrian crosswalk radar, racking load integrity, smart container climate tracking.",
+  },
+  {
+    icon: Pickaxe,
+    name: "Mining & Extraction",
+    hazards: "Underground multi-gas ventilation control, micro-seismic geotechnical warnings, equipment vibration diagnostics.",
+  },
+  {
+    icon: Building2,
+    name: "Cleanrooms & Life Sciences",
+    hazards: "Gowning compliance verification, continuous differential particulate monitoring, automated regulatory audit trails.",
+  },
+];
+
+// ─── 3-Tier Integration Architecture ─────────────────────────────────────────
+const architectureTiers = [
+  {
+    step: "TIER 01",
+    title: "Ingestion & Edge Perception",
+    description:
+      "Connects to existing CCTV, IP cameras, and IIoT sensor grids via RTSP, ONVIF (Profile S/G/T), and MQTT. Runs 100% on-premise inference with zero video cloud streaming.",
+  },
+  {
+    step: "TIER 02",
+    title: "Industrial Control & Actuation",
+    description:
+      "Integrates with facility PLCs, SCADA systems, Modbus TCP, OPC-UA, and optical relays to actuate machine stops, acoustic alarms, and access turnstiles in under 45ms.",
+  },
+  {
+    step: "TIER 03",
+    title: "Enterprise Core Integration",
+    description:
+      "Synchronizes event telemetry, automated incident logs, and maintenance work orders bi-directionally with SAP S/4HANA, Oracle, and Safeglobal Cloud ERP.",
   },
 ];
 
 export default function AboutSection() {
   return (
-    <section id="about" className="relative pb-24 overflow-hidden">
-      
-      {/* ─── Editorial Hero Section ─── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-20 mb-24">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Text */}
-          <div className="lg:col-span-5 lg:pr-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-            >
-              <div className="flex items-center gap-4 mb-6">
-                <div className="h-px w-12 bg-sky-500" />
-                <span className="text-sm font-semibold tracking-widest text-sky-500 uppercase">Our Story</span>
-              </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.1]">
-                Redefining <br className="hidden lg:block" />
-                Workplace <br className="hidden lg:block" />
-                <span className="text-sky-500">Safety.</span>
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 selection:bg-safeglobal selection:text-white">
+      {/* ─── 1. Architectural Dark Hero Header ─────────────────────────────── */}
+      <section className="bg-[#0e1219] text-white pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-[#222836]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <Breadcrumb items={[{ label: "About Us" }]} />
+          </div>
+
+          <div className="inline-flex items-center gap-2 px-3 py-1 border border-[#2d3340] bg-[#161a22] text-neutral-300 text-xs font-mono uppercase tracking-wider mb-6">
+            <span className="w-2 h-2 bg-safeglobal shrink-0" />
+            <span>ORGANIZATION // CORPORATE PROFILE</span>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <div className="lg:col-span-8">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase leading-[1.08] text-white">
+                Engineering <br />
+                <span className="text-safeglobal">Workplace Safety</span> <br />
+                Intelligence
               </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                Founded on the belief that every worker deserves to go home safely. We aren't just building software; we are building the future infrastructure of industrial risk management.
+
+              <p className="mt-6 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl font-normal">
+                Safeglobal is the enterprise technology partner delivering an integrated AI safety intelligence, connected worker IoT, and cloud-native ERP ecosystem for high-hazard and asset-intensive industries worldwide.
               </p>
-            </motion.div>
-          </div>
+            </div>
 
-          {/* Right Image Container (Asymmetrical) */}
-          <div className="lg:col-span-7 relative">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative aspect-[4/3] lg:aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl"
-            >
-              <img
-                src="/images/about_hero.png"
-                alt="AI Command Center"
-                className="w-full h-full object-cover"
-              />
-              {/* Subtle inner shadow, no heavy glowing neon */}
-              <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl" />
-            </motion.div>
-            
-            {/* Minimalist accent block breaking the grid */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="absolute -bottom-8 -left-8 bg-background p-6 lg:p-8 rounded-xl border border-border shadow-xl max-w-xs hidden md:block"
-            >
-              <p className="text-sm font-medium leading-relaxed">
-                "Our technology processes millions of data points per second, but our metric for success is singular: zero preventable incidents."
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* ─── Minimalist Mission & Vision ─── */}
-        <div className="mb-32">
-          <div className="grid md:grid-cols-2 gap-16 lg:gap-24">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-            >
-              <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Target className="w-6 h-6 text-sky-500" />
-                The Mission
-              </h2>
-              <div className="h-0.5 w-12 bg-sky-500 mb-6" />
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                To eliminate preventable workplace injuries and fatalities
-                worldwide by deploying AI-driven safety intelligence that
-                anticipates risks, automates compliance, and empowers every
-                organization to achieve zero-harm operations.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Eye className="w-6 h-6 text-sky-500" />
-                The Vision
-              </h2>
-              <div className="h-0.5 w-12 bg-sky-500 mb-6" />
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                A world where AI-powered safety systems are as fundamental as fire
-                alarms — where every workplace, from construction sites to
-                hospitals, benefits from intelligent risk prevention that makes
-                zero-harm not just a goal, but a reality.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-
-
-
-        {/* ─── Clean Values List ─── */}
-        <div className="grid lg:grid-cols-12 gap-16 items-start mb-32">
-          <div className="lg:col-span-4 lg:sticky lg:top-32">
-            <h2 className="text-4xl font-bold tracking-tight mb-6">
-              Our Core <br /> Principles.
-            </h2>
-            <p className="text-muted-foreground text-lg">
-              The foundational beliefs that guide our product development, engineering, and company culture.
-            </p>
-          </div>
-
-          <div className="lg:col-span-8 space-y-12">
-            {values.map((value, idx) => (
-              <motion.div
-                key={value.id}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="relative pl-8 md:pl-0"
-              >
-                <div className="flex flex-col md:flex-row md:gap-8 items-start">
-                  <div className="text-4xl font-light text-muted-foreground/30 font-mono mb-4 md:mb-0 md:w-20 shrink-0 absolute left-0 md:relative md:-top-1">
-                    {value.id}
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold mb-3">{value.title}</h3>
-                    <p className="text-lg text-muted-foreground leading-relaxed">
-                      {value.description}
-                    </p>
-                  </div>
-                </div>
-                {idx !== values.length - 1 && (
-                  <div className="h-px w-full bg-border mt-12 hidden md:block" />
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── Grounded "Why Us" Section ─── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="border-t border-border pt-20"
-        >
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h2 className="text-3xl font-bold mb-6">Why Safeglobal?</h2>
-              <p className="text-lg text-muted-foreground mb-8 max-w-md">
-                We aren't just another safety software wrapper. We provide a comprehensive, AI-native infrastructure designed to protect lives at scale.
-              </p>
+            <div className="lg:col-span-4 flex flex-col gap-3 justify-end">
               <Button
                 size="lg"
-                className="bg-foreground text-background hover:bg-foreground/90 gap-2 h-12 px-8"
                 asChild
+                className="bg-safeglobal hover:bg-safeglobal-dark text-white rounded-none border border-safeglobal px-6 py-3.5 text-xs font-mono font-semibold uppercase tracking-wider shadow-none text-center"
               >
                 <Link href="/contact">
-                  See the Difference
-                  <ArrowRight className="w-4 h-4" />
+                  Schedule Consultation
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                asChild
+                className="border-[#2d3340] bg-[#12161f] text-neutral-300 hover:text-white hover:bg-[#1a202c] rounded-none px-6 py-3.5 text-xs font-mono uppercase tracking-wider text-center"
+              >
+                <Link href="#pillars">
+                  Platform Architecture
                 </Link>
               </Button>
             </div>
-            
-            <div className="space-y-8">
-              {differentiators.map((d) => (
-                <div key={d.label} className="flex gap-4">
-                  <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
-                  <div>
-                    <h4 className="font-bold text-lg mb-2">{d.label}</h4>
-                    <p className="text-muted-foreground leading-relaxed">{d.desc}</p>
-                  </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 2. The Origin & Mission ───────────────────────────────────────── */}
+      <section id="mission" className="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            {/* Mission Narrative */}
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 border border-slate-300 bg-slate-100 text-slate-700 text-xs font-mono uppercase tracking-wider mb-4">
+                <span>OUR PURPOSE</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-slate-900 leading-tight">
+                Shifting Industrial Safety from Reactive Paperwork to Real-Time Prevention
+              </h2>
+
+              <div className="mt-6 space-y-4 text-slate-600 text-base leading-relaxed">
+                <p>
+                  Historically, occupational health and safety (EHS) operated in the rearview mirror. Safety teams spent weeks compiling incident reports, conducting sample-based manual audits, and reviewing video footage only <em>after</em> an incident occurred.
+                </p>
+                <p>
+                  Safeglobal was founded to build a proactive operational layer: <strong>connecting camera infrastructure, IoT sensors, and enterprise workflows</strong> so that hazardous conditions are identified and mitigated in milliseconds.
+                </p>
+                <p>
+                  By unifying edge computer vision with native ERP modules (Financials, Supply Chain, Asset Maintenance, HR), Safeglobal gives leadership a single, continuous source of operational truth across every facility.
+                </p>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-slate-200 grid grid-cols-2 gap-4 text-xs font-mono text-slate-700">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-safeglobal shrink-0" />
+                  <span>Sub-Second Edge Alerts</span>
                 </div>
-              ))}
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-safeglobal shrink-0" />
+                  <span>Integrated EHS & ERP</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-safeglobal shrink-0" />
+                  <span>100% Local Edge Privacy</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-safeglobal shrink-0" />
+                  <span>Hardware-Agnostic Setup</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Industrial Facility Viewport */}
+            <div className="lg:col-span-6 border border-slate-300 bg-slate-50 p-3">
+              <div className="flex justify-between items-center px-2 pb-2 mb-2 border-b border-slate-200 text-xs font-mono text-slate-500">
+                <span className="font-semibold text-slate-800 uppercase">ENTERPRISE SAFETY PLATFORM</span>
+                <span>FACILITY BLUEPRINT</span>
+              </div>
+
+              <div className="relative aspect-[4/3] w-full border border-slate-300 bg-slate-200 overflow-hidden">
+                <img
+                  src="/images/smart-factory.png"
+                  alt="Modern Connected Industrial Facility"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="mt-2.5 px-2 flex justify-between items-center text-xs font-mono text-slate-600">
+                <span>SAFEGLOBAL CONNECTED OPERATIONS</span>
+                <span className="text-safeglobal font-semibold">EDGE + CLOUD HYBRID</span>
+              </div>
             </div>
           </div>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      {/* ─── 3. Unified Product Pillars ────────────────────────────────────── */}
+      <section id="pillars" className="py-20 lg:py-28 bg-[#f8fafc] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-4 border-b border-slate-300">
+            <div>
+              <p className="text-xs font-mono text-safeglobal uppercase tracking-widest">PRODUCT ARCHITECTURE</p>
+              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-slate-900 mt-1">
+                The 4 Core Platform Pillars
+              </h2>
+            </div>
+            <p className="text-xs font-mono text-slate-500 mt-2 md:mt-0">
+              MODULAR, INTEROPERABLE ENTERPRISE SYSTEM
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {platformPillars.map((pillar) => (
+              <div
+                key={pillar.code}
+                className="border border-slate-300 bg-white p-8 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                    <span className="text-xs font-mono font-bold text-safeglobal">{pillar.code}</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 border border-slate-300 bg-slate-100 text-slate-700 uppercase">
+                      {pillar.tag}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-bold uppercase tracking-tight text-slate-900 mb-2">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 leading-relaxed mb-6 font-normal">
+                    {pillar.description}
+                  </p>
+
+                  <div className="border-t border-slate-200 pt-4 space-y-2 font-mono text-xs text-slate-700">
+                    {pillar.modules.map((mod, i) => (
+                      <div key={i} className="flex items-start gap-2">
+                        <span className="text-safeglobal shrink-0">■</span>
+                        <span>{mod}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 4. Operating Principles ───────────────────────────────────────── */}
+      <section id="principles" className="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-4 border-b border-slate-300">
+            <div>
+              <p className="text-xs font-mono text-safeglobal uppercase tracking-widest">FOUNDATIONAL VALUES</p>
+              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-slate-900 mt-1">
+                Core Operating Principles
+              </h2>
+            </div>
+            <p className="text-xs font-mono text-slate-500 mt-2 md:mt-0">
+              GUIDING EVERY ALGORITHM & ARCHITECTURAL DECISION
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {operatingPrinciples.map((item) => (
+              <div
+                key={item.number}
+                className="border border-slate-300 bg-[#f8fafc] p-8 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+                    <span className="text-lg font-mono font-bold text-safeglobal">{item.number}</span>
+                    <span className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">PRINCIPLE</span>
+                  </div>
+                  <h3 className="text-xl font-bold uppercase tracking-tight text-slate-900 mb-3">
+                    {item.title}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 5. Supported Industry Sectors ─────────────────────────────────── */}
+      <section className="py-20 lg:py-28 bg-[#f8fafc] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-4 border-b border-slate-300">
+            <div>
+              <p className="text-xs font-mono text-safeglobal uppercase tracking-widest">INDUSTRY SPECIALIZATIONS</p>
+              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-slate-900 mt-1">
+                Engineered for High-Hazard Environments
+              </h2>
+            </div>
+            <p className="text-xs font-mono text-slate-500 mt-2 md:mt-0">
+              TAILORED HAZARD MODELS ACROSS 8 SECTORS
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {industryEnvironments.map((ind) => {
+              const Icon = ind.icon;
+              return (
+                <div
+                  key={ind.name}
+                  className="border border-slate-300 bg-white p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                      <Icon className="w-5 h-5 text-safeglobal" />
+                    </div>
+                    <h3 className="text-base font-bold uppercase tracking-tight text-slate-900 mb-2">
+                      {ind.name}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                      {ind.hazards}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 6. Integration Architecture ───────────────────────────────────── */}
+      <section className="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-4 border-b border-slate-300">
+            <div>
+              <p className="text-xs font-mono text-safeglobal uppercase tracking-widest">SYSTEM BLUEPRINT</p>
+              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-slate-900 mt-1">
+                Enterprise Integration Topology
+              </h2>
+            </div>
+            <p className="text-xs font-mono text-slate-500 mt-2 md:mt-0">
+              3-TIER CONNECTED DEPLOYMENT MODEL
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-6">
+            {architectureTiers.map((tier) => (
+              <div
+                key={tier.step}
+                className="border border-slate-300 bg-[#f8fafc] p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="pb-3 mb-4 border-b border-slate-200">
+                    <span className="text-xs font-mono font-bold text-safeglobal">{tier.step}</span>
+                  </div>
+                  <h3 className="text-base font-bold uppercase tracking-tight text-slate-900 mb-2">
+                    {tier.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {tier.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 7. Corporate Contact & Consultation CTA ───────────────────────── */}
+      <section className="py-20 lg:py-28 bg-[#f8fafc]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="border border-slate-300 bg-white p-8 lg:p-12">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8">
+                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 border border-slate-300 bg-slate-100 text-xs font-mono text-safeglobal uppercase tracking-wider mb-4">
+                  <span>ENTERPRISE COLLABORATION</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-slate-900">
+                  Partner with Safeglobal Engineering
+                </h2>
+                <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                  Connect with our solutions engineering team to evaluate technical feasibility, camera infrastructure readiness, ERP module alignment, and pilot sizing for your enterprise.
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
+                <Button
+                  size="lg"
+                  asChild
+                  className="bg-safeglobal hover:bg-safeglobal-dark text-white rounded-none border border-safeglobal px-6 py-3.5 text-xs font-mono font-semibold uppercase tracking-wider text-center shadow-none"
+                >
+                  <Link href="/contact">
+                    Schedule Consultation
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  asChild
+                  className="border-slate-300 bg-slate-50 text-slate-800 hover:text-black hover:bg-slate-100 rounded-none px-6 py-3.5 text-xs font-mono uppercase tracking-wider text-center"
+                >
+                  <Link href="/erp">
+                    Explore ERP Solutions
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

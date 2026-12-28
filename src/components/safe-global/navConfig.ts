@@ -330,7 +330,7 @@ export const navLinks: NavLink[] = [
       featured: {
         title: "Industry-Specific Solutions",
         description:
-          "Tailored safety intelligence for every sector. 500K+ workers protected across 12 industries worldwide.",
+          "Tailored safety intelligence across 7 high-risk industrial sectors.",
         href: "/industries",
         badge: "Explore",
       },

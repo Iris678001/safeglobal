@@ -47,7 +47,6 @@ const footerLinks = {
     { label: "Case Studies", href: "/case-studies" },
     { label: "Blog & Insights", href: "/blog" },
     { label: "Contact", href: "/contact" },
-    { label: "Trust & Security", href: "/about#security" },
   ],
 };
 
@@ -109,7 +108,7 @@ export default function Footer() {
                 }}
               />
               <div
-                className="w-12 h-12 rounded-lg bg-gradient-to-br from-safeglobal to-teal-500 items-center justify-center hidden"
+                className="w-12 h-12 rounded-lg bg-safeglobal items-center justify-center hidden"
                 style={{ display: 'none' }}
               >
                 <Shield className="w-6 h-6 text-white" />
@@ -195,7 +194,7 @@ export default function Footer() {
                       cy={loc.y}
                       r="5"
                       fill="none"
-                      stroke="#2d7a6f"
+                      stroke="#dc2626"
                       strokeWidth="0.5"
                       opacity="0.4"
                     >
@@ -216,7 +215,7 @@ export default function Footer() {
                       cx={loc.x}
                       cy={loc.y}
                       r="2.5"
-                      fill="#2d7a6f"
+                      fill="#dc2626"
                       opacity="0.9"
                     />
                     <text
@@ -258,25 +257,6 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Social Buttons - with hover effects */}
-            <div className="flex items-center gap-3">
-              {[
-                { Icon: Twitter, label: "Twitter" },
-                { Icon: Linkedin, label: "LinkedIn" },
-                { Icon: Github, label: "GitHub" },
-                { Icon: Youtube, label: "YouTube" },
-              ].map(({ Icon, label }) => (
-                <button
-                  key={label}
-                  aria-label={label}
-                  className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-sky-600 hover:border-sky-600/30 hover:bg-sky-600/5 hover:scale-110 transition-all cursor-pointer"
-                >
-                  <Icon className="w-4.5 h-4.5" />
-                </button>
-              ))}
-            </div>
-
-
           </div>
 
           {/* Link Columns */}
@@ -311,37 +291,11 @@ export default function Footer() {
                 &copy; {new Date().getFullYear()} Safeglobal. All rights
                 reserved.
               </span>
-              <button className="hover:text-sky-600 transition-colors cursor-pointer">
-                Privacy Policy
-              </button>
-              <button className="hover:text-sky-600 transition-colors cursor-pointer">
-                Terms of Service
-              </button>
-              <button className="hover:text-sky-600 transition-colors cursor-pointer">
-                Cookie Policy
-              </button>
+              <Link href="/contact" className="hover:text-safeglobal transition-colors">
+                Legal &amp; Privacy Inquiries
+              </Link>
             </div>
             <div className="flex items-center gap-3">
-
-
-              {/* Social Icons in bottom bar */}
-              <div className="hidden lg:flex items-center gap-1.5">
-                {[
-                  { Icon: Twitter, label: "Twitter" },
-                  { Icon: Linkedin, label: "LinkedIn" },
-                  { Icon: Github, label: "GitHub" },
-                  { Icon: Youtube, label: "YouTube" },
-                ].map(({ Icon, label }) => (
-                  <button
-                    key={label}
-                    aria-label={label}
-                    className="w-7 h-7 rounded-md flex items-center justify-center text-muted-foreground/40 hover:text-sky-600 hover:bg-sky-600/5 transition-all cursor-pointer"
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                  </button>
-                ))}
-              </div>
-
               <Button
                 variant="ghost"
                 size="sm"

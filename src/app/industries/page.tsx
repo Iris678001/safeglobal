@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Industries — Safeglobal | Purpose-Built Safety for High-Risk Sectors",
     description:
-      "AI-powered safety solutions tailored to your industry. 500K+ workers protected across 6 high-risk sectors worldwide.",
+      "AI-powered safety solutions tailored to your industry across 7 high-risk industrial sectors.",
   },
 };
 
@@ -33,7 +33,7 @@ const colorMap: Record<string, { bg: string; text: string; border: string; gradi
     bg: "bg-safeglobal/10",
     text: "text-safeglobal",
     border: "border-safeglobal/20 hover:border-safeglobal/40",
-    gradientBg: "from-safeglobal to-emerald-600",
+    gradientBg: "from-safeglobal to-safeglobal-dark",
   },
   amber: {
     bg: "bg-amber-500/10",
@@ -60,13 +60,6 @@ const colorMap: Record<string, { bg: string; text: string; border: string; gradi
     gradientBg: "from-violet-500 to-violet-600",
   },
 };
-
-const overviewStats = [
-  { icon: Shield, label: "Workers Protected", value: "500K+", color: "text-safeglobal" },
-  { icon: Globe, label: "Countries Active", value: "30+", color: "text-cyan-400" },
-  { icon: Users, label: "Enterprise Clients", value: "200+", color: "text-amber-400" },
-  { icon: TrendingUp, label: "Avg Risk Reduction", value: "73%", color: "text-violet-400" },
-];
 
 export default function IndustriesPage() {
   const industries = industrySlugs.map((slug) => industriesData[slug]);
@@ -96,24 +89,6 @@ export default function IndustriesPage() {
             <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
               Deep domain expertise combined with AI intelligence, tailored to the unique risks and regulations of each industry. Every solution is designed for the specific hazards your workers face.
             </p>
-          </div>
-
-          {/* Overview Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
-            {overviewStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex items-center gap-3 p-4 rounded-xl bg-card/50 border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-lg bg-safeglobal/10 flex items-center justify-center">
-                  <stat.icon className={`w-5 h-5 ${stat.color}`} />
-                </div>
-                <div>
-                  <div className={`text-xl font-bold ${stat.color}`}>{stat.value}</div>
-                  <div className="text-xs text-muted-foreground">{stat.label}</div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

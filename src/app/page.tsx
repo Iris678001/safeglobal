@@ -1,57 +1,15 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { servicesData } from "@/data/services";
-import { colorMap } from "@/components/safe-global/navConfig";
-import {
-  ArrowRight,
-  Factory,
-  HardHat,
-  Building2,
-  Stethoscope,
-  FlaskConical,
-  Truck,
-  ChevronRight,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 import HeroSection from "@/components/safe-global/HeroSection";
 import TrustIndicators from "@/components/safe-global/TrustIndicators";
 import PartnersSection from "@/components/safe-global/PartnersSection";
 import ClientMarquee from "@/components/safe-global/ClientMarquee";
-
-// ─── Skeleton for dynamic sections ──────────────────────────────────────────
-function SectionSkeleton() {
-  return (
-    <div className="w-full py-16 px-4">
-      <div className="max-w-7xl mx-auto">
-        <div className="animate-pulse rounded-2xl bg-muted/50 h-96 p-6 space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="h-3 w-20 rounded-full bg-muted-foreground/15" />
-            <div className="h-6 w-48 rounded-full bg-muted-foreground/10" />
-          </div>
-          <div className="space-y-3">
-            <div className="h-4 w-3/4 rounded-full bg-muted-foreground/10" />
-            <div className="h-4 w-1/2 rounded-full bg-muted-foreground/8" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
-            <div className="h-40 rounded-xl bg-muted-foreground/8" />
-            <div className="h-40 rounded-xl bg-muted-foreground/8" />
-            <div className="h-40 rounded-xl bg-muted-foreground/8" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-
 
 // ─── CTA Section ─────────────────────────────────────────────────────────────
 function CTASection() {
@@ -99,8 +57,8 @@ function CTASection() {
               <span className="text-gradient">Safer</span>?
             </h2>
             <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
-              Join 500,000+ workers already protected by Safeglobal. Get a
-              customized demo and see the platform in action.
+              Get a customized walkthrough of Safeglobal&apos;s EHS, Computer Vision,
+              ERP, and IoT safety platform tailored to your operations.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button

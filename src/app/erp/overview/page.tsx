@@ -19,21 +19,25 @@ import {
 export const metadata: Metadata = {
   title: "Enterprise ERP Platform | Safeglobal",
   description: "Empower your organization with a scalable, fully integrated Enterprise Resource Planning (ERP) platform combining SAP S/4HANA robustness with Open Source agility.",
+  openGraph: {
+    title: "Enterprise ERP Platform | Safeglobal",
+    description: "Empower your organization with a scalable, fully integrated Enterprise Resource Planning (ERP) platform combining SAP S/4HANA robustness with Open Source agility.",
+  },
 };
 
 export default function ERPOverview() {
   return (
     <div className="min-h-screen pb-20">
       {/* ─── Hero Section ──────────────────────────────────────────────────── */}
-      <section className="relative py-20 lg:py-28 overflow-hidden bg-background">
+      <section className="relative py-16 lg:py-24 overflow-hidden bg-background">
         <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-safeglobal/5 rounded-full blur-[150px]" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-sky-500/5 rounded-full blur-[120px]" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb
             items={[
-              { label: "Solutions", href: "/erp" },
-              { label: "Enterprise ERP Platform" },
+              { label: "ERP Platform", href: "/erp" },
+              { label: "Enterprise ERP Overview" },
             ]}
           />
 

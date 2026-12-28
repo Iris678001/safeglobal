@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
 const MAX_FIELD_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
@@ -7,12 +8,19 @@ function sanitize(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
-import nodemailer from 'nodemailer';
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST || 'smtp.gmail.com',
-  port: parseInt(process.env.SMTP_PORT || '587'),
-  secure: process.env.SMTP_SECURE === 'true', // true for 465, false for other ports
+  host: process.env.SMTP_HOST || "smtp.gmail.com",
+  port: parseInt(process.env.SMTP_PORT || "587", 10),
+  secure: process.env.SMTP_SECURE === "true", // true for 465, false for other ports
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
@@ -46,21 +54,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Send the email using Nodemailer
     const mailOptions = {
-      from: process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || 'noreply@safeglobal.world',
-      to: 'chand.mohamed@safeglobal.world',
+      from:
+        process.env.SMTP_FROM_EMAIL ||
+        process.env.SMTP_USER ||
+        "noreply@safeglobal.world",
+      to: "chand.mohamed@safeglobal.world",
       replyTo: email,
       subject: `New Lead: ${firstName} ${lastName} from ${company}`,
       html: `
         <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${firstName} ${lastName}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Company:</strong> ${company}</p>
-        <p><strong>Industry:</strong> ${industry || 'N/A'}</p>
-        <p><strong>Employees:</strong> ${employees || 'N/A'}</p>
+        <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Company:</strong> ${escapeHtml(company)}</p>
+        <p><strong>Industry:</strong> ${escapeHtml(industry || "N/A")}</p>
+        <p><strong>Employees:</strong> ${escapeHtml(employees || "N/A")}</p>
         <h3>Message:</h3>
-        <p>${message.replace(/\n/g, '<br>') || 'No message provided.'}</p>
+        <p>${escapeHtml(message).replace(/\n/g, "<br>") || "No message provided."}</p>
         <hr />
         <small>Submitted at: ${new Date().toISOString()}</small>
       `,
@@ -75,9 +85,10 @@ export async function POST(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch {
+  } catch (err) {
+    console.error("Contact API error:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Failed to send message. Please try again later." },
       { status: 500 }
     );
   }

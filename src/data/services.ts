@@ -32,7 +32,7 @@ export const servicesData: Record<string, ServicePageData> = {
       { title: "Machine Hierarchy Access", description: "Enforce strict, role-based access controls and permissions across the machine hierarchy." },
       { title: "Breach of Protocol", description: "Instant detection and automated alerting for any deviations from established safety protocols." },
     ],
-    stats: [{ label: "Detection Rate", value: "99.7%", description: "Hazard identification accuracy" }, { label: "Response Time", value: "<50ms", description: "Alert to notification delivery" }, { label: "False Positive Rate", value: "0.3%", description: "Industry-leading precision" }, { label: "Workers Protected", value: "500K+", description: "Across global facilities" }],
+    stats: [{ label: "Detection Rate", value: "99.7%", description: "Hazard identification accuracy" }, { label: "Response Time", value: "<50ms", description: "Alert to notification delivery" }, { label: "False Positive Rate", value: "0.3%", description: "Industry-leading precision" }],
     benefits: [{ title: "Reduce Incident Rate", description: "73% average reduction in workplace incidents within 6 months." }, { title: "Lower Insurance Costs", description: "15-30% reduction in insurance premiums." }, { title: "Regulatory Compliance", description: "Automatic compliance documentation keeps you ahead of OSHA and ISO requirements." }, { title: "Operational Efficiency", description: "Reduce manual safety inspections by 80% while improving coverage." }],
     cta: { title: "Start Monitoring in 48 Hours", description: "Get a customized AI Safety Monitoring deployment plan for your facility." },
     relatedServices: [{ title: "IoT Safety Integration", href: "/ehs-ai/iot-integration", color: "amber" }, { title: "Emergency Response AI", href: "/ehs-ai/emergency-response-ai", color: "rose" }],
@@ -53,7 +53,7 @@ export const servicesData: Record<string, ServicePageData> = {
     stats: [{ label: "Sensor Types", value: "1000+", description: "Supported device categories" }, { label: "Edge Latency", value: "<100ms", description: "On-site processing speed" }, { label: "Uptime", value: "99.99%", description: "Platform availability" }, { label: "Data Points/Sec", value: "10K+", description: "Processing capacity" }],
     benefits: [{ title: "Unified Visibility", description: "See all safety systems in one dashboard instead of 15+ separate tools." }, { title: "Faster Response", description: "Edge computing ensures alerts arrive in under 100ms, even offline." }, { title: "Reduced False Alarms", description: "AI-driven calibration reduces unnecessary evacuations by 90%." }, { title: "Lower Infrastructure Cost", description: "Consolidate vendors and reduce IoT management overhead by 60%." }],
     cta: { title: "Connect Your Sensors", description: "Get a free IoT integration assessment and architecture plan." },
-    relatedServices: [{ title: "AI Safety Monitoring", href: "/ehs-ai/ai-safety-monitoring", color: "safeglobal" }, { title: "Safety Dashboards", href: "/ehs-ai/safety-dashboards", color: "sky" }, { title: "Emergency Response AI", href: "/ehs-ai/emergency-response-ai", color: "rose" }],
+    relatedServices: [{ title: "AI Safety Monitoring", href: "/ehs-ai/ai-safety-monitoring", color: "safeglobal" }, { title: "Workplace Intelligence", href: "/ehs-ai/workplace-intelligence", color: "sky" }, { title: "Emergency Response AI", href: "/ehs-ai/emergency-response-ai", color: "rose" }],
   },
   "workplace-intelligence": {
     slug: "workplace-intelligence", title: "Workplace Intelligence Systems", subtitle: "Transform Safety Data into Actionable Insights", icon: Activity, color: "safeglobal",
@@ -119,7 +119,7 @@ export const servicesData: Record<string, ServicePageData> = {
     stats: [{ label: "Map Accuracy", value: "99.5%", description: "Spatial representation precision" }, { label: "Coverage", value: "100%", description: "Facility area mapped" }, { label: "Update Frequency", value: "30s", description: "Real-time map refresh" }, { label: "Optimization Gain", value: "40%", description: "Safety resource efficiency" }],
     benefits: [{ title: "See the Unseen", description: "Reveal spatial risk patterns invisible to traditional safety analysis." }, { title: "Optimize Placement", description: "Position safety resources where they have the greatest impact." }, { title: "Plan Effectively", description: "Data-driven emergency planning based on actual risk distribution." }, { title: "Track Progress", description: "Visualize how safety improvements change your risk landscape over time." }],
     cta: { title: "Map Your Hazards", description: "Get a hazard mapping pilot for your facility." },
-    relatedServices: [{ title: "AI Safety Monitoring", href: "/ehs-ai/ai-safety-monitoring", color: "safeglobal" }, { title: "Safety Dashboards", href: "/ehs-ai/safety-dashboards", color: "sky" }],
+    relatedServices: [{ title: "AI Safety Monitoring", href: "/ehs-ai/ai-safety-monitoring", color: "safeglobal" }, { title: "Workplace Intelligence", href: "/ehs-ai/workplace-intelligence", color: "sky" }],
   },
   "safety-audit-manager": {
     slug: "safety-audit-manager", title: "Safety Audit Manager", subtitle: "Digital Audit Workflows with Auto-Generated Reports", icon: FileCheck, color: "amber",
@@ -128,7 +128,7 @@ export const servicesData: Record<string, ServicePageData> = {
     stats: [{ label: "Prep Time Saved", value: "85%", description: "Audit preparation reduction" }, { label: "Audit Types", value: "50+", description: "Pre-built templates" }, { label: "Auto-Close Rate", value: "70%", description: "Findings resolved automatically" }, { label: "Pass Rate", value: "99.2%", description: "First-time audit success" }],
     benefits: [{ title: "Less Busywork", description: "85% reduction in audit preparation time frees your team for higher-value work." }, { title: "Higher Pass Rates", description: "99.2% first-time pass rate with comprehensive evidence and documentation." }, { title: "Faster Closure", description: "70% of findings auto-resolved with AI-recommended corrective actions." }, { title: "Continuous Compliance", description: "Monitor compliance between audits, not just during them." }],
     cta: { title: "Streamline Your Audits", description: "Get a safety audit automation plan tailored to your standards." },
-    relatedServices: [{ title: "Compliance Automation", href: "/ehs-ai/compliance-automation", color: "violet" }, { title: "Access Control AI", href: "/ehs-ai/access-control-ai", color: "safeglobal" }, { title: "Safety Dashboards", href: "/ehs-ai/safety-dashboards", color: "sky" }],
+    relatedServices: [{ title: "Compliance Automation", href: "/ehs-ai/compliance-automation", color: "violet" }, { title: "Access Control AI", href: "/ehs-ai/access-control-ai", color: "safeglobal" }, { title: "Workplace Intelligence", href: "/ehs-ai/workplace-intelligence", color: "sky" }],
   },
   "access-control-ai": {
     slug: "access-control-ai", title: "Access Control AI", subtitle: "Intelligent Zone Authorization & Visitor Management", icon: Lock, color: "safeglobal",

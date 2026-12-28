@@ -1,144 +1,296 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Breadcrumb from "@/components/safe-global/Breadcrumb";
 import {
   ArrowRight,
-  Eye,
-  ShieldAlert,
+  Camera,
+  Server,
+  Radio,
+  Sliders,
+  AlertTriangle,
   Activity,
+  Layers,
   Cpu,
-  Truck,
-  TrendingUp,
-  Sparkles,
+  Shield,
+  CheckCircle2,
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "AI Safety Monitoring — Safeglobal | Advanced Computer Vision",
-  description: "Transform your facility's safety with real-time computer vision, PPE tracking, hazardous zone geofencing, ergonomics analysis, and vehicle tracking.",
+  title: "Computer Vision Safety Platform — Safeglobal | Edge AI Vision",
+  description:
+    "Industrial-grade computer vision intelligence for proactive EHS management. Real-time PPE compliance, exclusion zone geofencing, markerless ergonomic tracking, and vehicle collision prevention on your existing CCTV infrastructure.",
+  openGraph: {
+    title: "Computer Vision Safety Platform — Safeglobal | Edge AI Vision",
+    description:
+      "Real-time PPE compliance, exclusion zone geofencing, ergonomic tracking, and vehicle collision prevention on existing CCTV infrastructure.",
+  },
 };
+
+// ─── Technical Modules Data ──────────────────────────────────────────────────
+const visionEngines = [
+  {
+    code: "ENG-01",
+    tag: "PPE COMPLIANCE",
+    title: "Multi-Class PPE & Gear Verification",
+    description:
+      "High-throughput object classification and spatial verification detecting personal protective equipment across hundreds of simultaneous personnel feeds with sub-second accuracy.",
+    specs: [
+      { label: "Detected Classes", value: "Hard Hats, Hi-Vis, Glasses, Gloves, Harnesses, Boots" },
+      { label: "Inference Latency", value: "< 18ms per frame" },
+      { label: "Accuracy Benchmark", value: "99.6% precision at mAP@50" },
+      { label: "Trigger Action", value: "Real-time supervisor dispatch & turnstile lockout" },
+    ],
+    highlight: "Zero false-positive suppression with spatial occlusion modeling.",
+  },
+  {
+    code: "ENG-02",
+    tag: "SPATIAL GEOFENCING",
+    title: "Dynamic Hazardous Zone Geofencing",
+    description:
+      "Custom polygonal vector boundaries mapped in 3D camera space. Instantly identifies personnel breach into active robot cells, crane swing arcs, or high-temperature exclusion zones.",
+    specs: [
+      { label: "Zone Topologies", value: "Dynamic polygonal, radial, corridor, time-gated" },
+      { label: "Machine Interlock", value: "Direct PLC / relay tripwire trigger (< 45ms)" },
+      { label: "Depth Perception", value: "Monocular depth estimation + multi-camera fusion" },
+      { label: "False Alarm Rate", value: "< 0.08% in high-vibration environments" },
+    ],
+    highlight: "Integrates with optical curtains and automated safety relays.",
+  },
+  {
+    code: "ENG-03",
+    tag: "BIOMECHANICS",
+    title: "Markerless Posture & Ergonomics (RULA / REBA)",
+    description:
+      "24-point 3D skeletal estimation evaluating continuous operator body mechanics on assembly lines and manual handling stations without requiring wearables.",
+    specs: [
+      { label: "Skeletal Points", value: "24 keypoint biomechanical kinematic model" },
+      { label: "Scoring Engines", value: "Automated RULA, REBA, and NIOSH lifting equation" },
+      { label: "MSD Prevention", value: "Identifies repetitive twist, reach, and strain vectors" },
+      { label: "Analytics Output", value: "Cumulative risk heatmaps by workstation shift" },
+    ],
+    highlight: "Eliminates subjective manual audits with continuous objective data.",
+  },
+  {
+    code: "ENG-04",
+    tag: "VEHICLE & FLEET",
+    title: "Industrial Vehicle Telemetry & Proximity",
+    description:
+      "Spatial trajectory extrapolation for forklifts, AGVs, and heavy mobile machinery. Predicts blind-spot pedestrian collisions and enforces speed-zone thresholds.",
+    specs: [
+      { label: "Object Tracking", value: "Forklifts, reach trucks, AGVs, pedestrians" },
+      { label: "Trajectory Horizon", value: "2.5-second predictive forward vector collision cone" },
+      { label: "Speed Enforcement", value: "Pixel-calibrated spatial velocity calculation" },
+      { label: "Alert Latency", value: "Audible horn & beacon strobe within 80ms" },
+    ],
+    highlight: "Autonomous trajectory intersection modeling in high-density corridors.",
+  },
+  {
+    code: "ENG-05",
+    tag: "ENVIRONMENTAL HAZARD",
+    title: "Visual Anomaly, Spill & Pathway Monitoring",
+    description:
+      "Continuous optical inspection detecting liquid leaks, pathway obstructions, blocked emergency eyewash stations, fire exits, and early-stage smoldering/smoke.",
+    specs: [
+      { label: "Surface Anomalies", value: "Hydraulic oil, chemical pools, water puddling" },
+      { label: "Egress Monitoring", value: "Automated alert for blocked emergency escape paths" },
+      { label: "Flame/Smoke Early", value: "Optical volumetric smoke & localized flame detection" },
+      { label: "Inspection Cycle", value: "Continuous 24/7 background surface delta scanning" },
+    ],
+    highlight: "Replaces intermittent daily walkthroughs with 100% uptime scanning.",
+  },
+  {
+    code: "ENG-06",
+    tag: "SECURITY & ACCESS",
+    title: "Access Control & Turnstile Computer Vision",
+    description:
+      "Edge-based perimeter gate verification ensuring that only credentialed and fully PPE-compliant contractors enter high-risk operating units.",
+    specs: [
+      { label: "Badge / Vision Fusion", value: "Double-check badge swipe with PPE verification" },
+      { label: "Tailgating Detection", value: "Multi-occupant single-entry breach detection" },
+      { label: "Contractor Compliance", value: "Mandatory visual checklist before gate unlatch" },
+      { label: "Log Traceability", value: "Tamper-proof visual entry audit timestamps" },
+    ],
+    highlight: "Hardware-agnostic integration with Wiegand / OSDP access controllers.",
+  },
+];
+
+// ─── Technical Specifications Matrix ─────────────────────────────────────────
+const techSpecs = [
+  { parameter: "Video Stream Ingestion", specification: "RTSP, ONVIF (Profile S/G/T), H.264, H.265, WebRTC" },
+  { parameter: "Camera Hardware Support", specification: "100% agnostic — any existing IP camera, PTZ, fixed dome, or CCTV" },
+  { parameter: "Processing Architecture", specification: "100% On-Premise Edge Appliance (NVIDIA TensorRT / Jetson / RTX Server)" },
+  { parameter: "Bandwidth Footprint", specification: "Zero video streaming to cloud; only compressed event telemetry (< 2 Kbps/cam)" },
+  { parameter: "Data Privacy & Governance", specification: "Automatic real-time edge facial & license plate blurring (GDPR / ISO 27001)" },
+  { parameter: "Alert Delivery SLA", specification: "< 250ms from optical detection to mobile push, audio beacon, or PLC relay" },
+  { parameter: "Industrial Integrations", specification: "Modbus TCP, OPC-UA, MQTT, REST Webhooks, SAP S/4HANA, Siemens S7 PLC" },
+  { parameter: "Model Retraining Pipeline", specification: "Active learning loop with on-site custom class tuning in 72 hours" },
+];
 
 export default function AISafetyMonitoringPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#0a0c10] text-neutral-100 pb-20 selection:bg-safeglobal selection:text-white">
       {/* ─── Hero Section ──────────────────────────────────────────────────── */}
-      <section className="relative py-20 lg:py-28 overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-safeglobal/5 rounded-full blur-[150px]" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[120px]" />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-[#222730]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb
             items={[
-              { label: "EHS / AI", href: "/ehs-ai" },
-              { label: "AI Safety Monitoring" },
+              { label: "Solutions", href: "/ehs-ai" },
+              { label: "Computer Vision" },
             ]}
           />
 
-          <div className="grid lg:grid-cols-[1fr_500px] gap-10 items-center">
-            <div className="max-w-3xl">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-safeglobal/10 flex items-center justify-center border border-safeglobal/20">
-                  <Eye className="w-8 h-8 text-safeglobal" />
-                </div>
-                <Badge
-                  variant="outline"
-                  className="text-xs px-3 py-1 bg-safeglobal/10 text-safeglobal border-safeglobal/20"
-                >
-                  <Sparkles className="w-3 h-3 mr-1" />
-                  Advanced Computer Vision
-                </Badge>
+          <div className="mt-8 grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 border border-[#2d3340] bg-[#12161f] text-neutral-300 text-xs font-mono uppercase tracking-wider mb-6">
+                <span className="w-2 h-2 bg-safeglobal shrink-0" />
+                <span>SYSTEM SPECIFICATION : VISION-AI-OS</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
-                Beyond Surveillance: <br />
-                <span className="text-gradient">Intelligent AI Vision</span>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase leading-[1.08] text-white">
+                Industrial <br />
+                <span className="text-safeglobal font-mono">Computer Vision</span> <br />
+                Safety Engine
               </h1>
-              <p className="text-xl text-muted-foreground mb-4 font-medium">
-                Comprehensive visual intelligence for proactive EHS management.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                Transform your existing camera infrastructure into a proactive safety engine. Our advanced computer vision models analyze thousands of video feeds simultaneously to detect PPE non-compliance, ergonomic risks, hazardous zone breaches, and vehicle trajectories in real-time.
+
+              <p className="mt-6 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl font-normal">
+                Convert your existing facility CCTV and IP cameras into an active, sub-second hazard mitigation engine. Safeglobal processes multi-stream video on localized edge appliances with zero latency and 100% data privacy.
               </p>
 
-              <div className="flex flex-wrap gap-4">
+              <div className="mt-8 flex flex-wrap gap-4">
                 <Button
                   size="lg"
                   asChild
-                  className="bg-safeglobal hover:bg-safeglobal-dark text-white shadow-xl shadow-safeglobal/25 hover:shadow-safeglobal/35 transition-all gap-2"
+                  className="bg-safeglobal hover:bg-safeglobal-dark text-white rounded-none border border-safeglobal px-8 py-3 text-xs font-mono font-semibold uppercase tracking-wider shadow-none"
                 >
                   <Link href="/contact">
-                    Request AI Demo
-                    <ArrowRight className="w-4 h-4" />
+                    Request Camera Audit
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  asChild
+                  className="border-[#2d3340] bg-[#12161f] text-neutral-300 hover:text-white hover:bg-[#1a202c] rounded-none px-6 py-3 text-xs font-mono uppercase tracking-wider"
+                >
+                  <Link href="#architecture">
+                    Technical Specifications
                   </Link>
                 </Button>
               </div>
+
+              {/* Quick Telemetry KPI Badges */}
+              <div className="mt-10 pt-6 border-t border-[#222730] grid grid-cols-3 gap-4">
+                <div>
+                  <p className="text-2xl sm:text-3xl font-mono font-bold text-white">18<span className="text-safeglobal text-lg">ms</span></p>
+                  <p className="text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Edge Inference</p>
+                </div>
+                <div>
+                  <p className="text-2xl sm:text-3xl font-mono font-bold text-white">99.6<span className="text-safeglobal text-lg">%</span></p>
+                  <p className="text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Precision mAP</p>
+                </div>
+                <div>
+                  <p className="text-2xl sm:text-3xl font-mono font-bold text-white">100<span className="text-safeglobal text-lg">%</span></p>
+                  <p className="text-[11px] font-mono text-neutral-400 uppercase mt-0.5">Hardware Agnostic</p>
+                </div>
+              </div>
             </div>
-            
-            <div className="relative hidden lg:block h-[450px] rounded-3xl overflow-hidden border border-safeglobal/20 bg-card/50 shadow-2xl shadow-safeglobal/10">
-              <img
-                src="/images/ai-ppe-dashboard.png"
-                alt="AI PPE Tracking Dashboard"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                 <div className="rounded-2xl border border-white/10 bg-background/80 p-5 backdrop-blur-md">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-safeglobal/20 flex items-center justify-center">
-                      <ShieldAlert className="w-6 h-6 text-safeglobal" />
-                    </div>
-                    <div>
-                      <p className="text-base font-semibold">Real-Time PPE Tracking</p>
-                      <p className="text-sm text-muted-foreground">Active monitoring on 14 cameras</p>
-                    </div>
-                  </div>
-                 </div>
+
+            {/* Industrial Viewport: Live Detection Feed */}
+            <div className="lg:col-span-6 border border-[#222730] bg-[#0e1117] p-3">
+              <div className="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-[#222730] text-xs font-mono text-neutral-400">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-neutral-200 font-semibold uppercase">LIVE_OPTICAL_FEED // REFINERY_BAY_04</span>
+                </div>
+                <span className="text-[11px] text-neutral-500">RTSP: 1080p @ 30fps</span>
+              </div>
+
+              <div className="relative aspect-[4/3] w-full border border-[#222730] bg-[#07090d] overflow-hidden">
+                <img
+                  src="/images/ppe_detection_oil_gas.png"
+                  alt="AI Computer Vision PPE Detection in Oil and Gas Facility"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10]/80 via-transparent to-transparent pointer-events-none" />
+
+                {/* Technical HUD Overlay Watermark */}
+                <div className="absolute top-3 left-3 px-2 py-1 bg-[#0a0c10]/85 border border-[#222730] font-mono text-[10px] text-neutral-300">
+                  <span>DETECTED OBJECTS: 3 WORKERS [ALL COMPLIANT]</span>
+                </div>
+                <div className="absolute top-3 right-3 px-2 py-1 bg-emerald-950/80 border border-emerald-700/60 font-mono text-[10px] text-emerald-400">
+                  <span>SAFETY INTERLOCK: NORMAL</span>
+                </div>
+
+                <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center text-[10px] font-mono text-neutral-400 px-2 py-1 bg-[#0a0c10]/90 border border-[#222730]">
+                  <span>LATENCY: 14.8ms</span>
+                  <span>TENSORRT_MODEL: YOLOv10-X-FP16</span>
+                  <span>TIME: 11:24:08 UTC</span>
+                </div>
+              </div>
+
+              <div className="mt-2.5 px-2 flex justify-between items-center text-[11px] font-mono text-neutral-400">
+                <span>STATUS: ACTIVE STREAM</span>
+                <span className="text-neutral-200">FACIAL DE-IDENTIFICATION: ACTIVE</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── Deep Dive Features ───────────────────────────────────────────── */}
-      
-      {/* 1. PPE & Hazardous Zones */}
-      <section className="relative py-20 lg:py-24 border-t border-border/50">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1 relative h-[400px] sm:h-[500px] rounded-3xl overflow-hidden border border-border shadow-2xl shadow-black/50">
-               <img
+      {/* ─── Feature Deep Dive 1: Multi-Camera Dashboard ────────────────────── */}
+      <section className="py-16 lg:py-24 border-b border-[#222730]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            {/* Image Viewport */}
+            <div className="lg:col-span-7 border border-[#222730] bg-[#0e1117] p-3 order-2 lg:order-1">
+              <div className="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-[#222730] text-xs font-mono text-neutral-400">
+                <span className="text-neutral-200 font-semibold uppercase">SYSTEM_OVERVIEW: MULTI_CAMERA_ARRAY</span>
+                <span className="text-[11px] text-neutral-500">4 CHANNELS CONCURRENT</span>
+              </div>
+
+              <div className="relative aspect-[16/10] w-full border border-[#222730] bg-[#07090d] overflow-hidden">
+                <img
                   src="/images/ai-ppe-dashboard.png"
-                  alt="PPE Compliance and Hazard Detection"
-                  className="absolute inset-0 w-full h-full object-cover"
-               />
+                  alt="Site Watch Multi-Camera AI Safety Dashboard"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              <div className="mt-2.5 px-2 flex justify-between items-center text-[11px] font-mono text-neutral-400">
+                <span>FIGURE 1.1 — CENTRAL MONITORING CONSOLE</span>
+                <span className="text-safeglobal font-semibold">97.4% SITE COMPLIANCE</span>
+              </div>
             </div>
-            <div className="order-1 lg:order-2">
-              <Badge variant="outline" className="mb-4 text-sky-400 border-sky-400/30 bg-sky-400/10">Compliance & Safety</Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-6">Real-Time PPE Tracking & <br/><span className="text-sky-400">Hazardous Zone Geofencing</span></h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Ensure every worker is protected before they even step onto the floor. Our AI instantly identifies missing hard hats, safety glasses, high-visibility vests, and specialized gear with industry-leading precision.
+
+            {/* Content Details */}
+            <div className="lg:col-span-5 order-1 lg:order-2">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 border border-[#2d3340] bg-[#12161f] text-[11px] font-mono text-safeglobal uppercase tracking-wider mb-4">
+                <span>MODULE 01 // PPE & GEOFENCE</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mb-4">
+                Real-Time Multi-Stream PPE Tracking & Zone Exclusion
+              </h2>
+
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-normal mb-6">
+                Automated multi-camera surveillance continuously monitors personnel across high-risk zones, active crane swings, and heavy equipment corridors without operator fatigue.
               </p>
-              
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center flex-shrink-0 border border-sky-500/20">
-                    <Eye className="w-6 h-6 text-sky-400" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Automated Compliance Monitoring</h3>
-                    <p className="text-muted-foreground">Continuously track PPE usage across hundreds of personnel simultaneously without human fatigue, alerting supervisors only when compliance drops.</p>
-                  </div>
+
+              <div className="space-y-3 font-mono text-xs border-t border-[#222730] pt-4">
+                <div className="p-3 border border-[#222730] bg-[#12161f]">
+                  <p className="font-bold text-neutral-100 uppercase">AUTOMATED GEAR VERIFICATION</p>
+                  <p className="text-neutral-400 mt-1 font-sans text-xs">
+                    Identifies missing hard hats, eye protection, high-visibility clothing, and harness tie-offs in under 20 milliseconds.
+                  </p>
                 </div>
-                
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-rose-500/10 flex items-center justify-center flex-shrink-0 border border-rose-500/20">
-                    <ShieldAlert className="w-6 h-6 text-rose-400" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Dynamic Virtual Geofencing</h3>
-                    <p className="text-muted-foreground">Draw virtual boundaries around dangerous machinery or restricted areas. Get instant alerts and trigger automated alarms if a worker crosses into a high-risk zone.</p>
-                  </div>
+
+                <div className="p-3 border border-[#222730] bg-[#12161f]">
+                  <p className="font-bold text-neutral-100 uppercase">VIRTUAL TRIPWIRES & MACHINE HALT</p>
+                  <p className="text-neutral-400 mt-1 font-sans text-xs">
+                    Draw arbitrary 3D polygonal hazard boundaries that trigger automated PLC machinery cutoffs when breached.
+                  </p>
                 </div>
               </div>
             </div>
@@ -146,90 +298,117 @@ export default function AISafetyMonitoringPage() {
         </div>
       </section>
 
-      {/* 2. Ergonomics & Movement (Heatmaps) */}
-      <section className="relative py-20 lg:py-24 border-t border-border/50 bg-card/20">
-        <div className="absolute left-0 top-1/4 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-[150px] -z-10" />
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <Badge variant="outline" className="mb-4 text-purple-400 border-purple-400/30 bg-purple-400/10">Health & Biomechanics</Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-6">Ergonomics, Posture Analysis & <br/><span className="text-purple-400">Workflow Heatmaps</span></h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Prevent long-term musculoskeletal disorders (MSDs) by analyzing worker posture and repetitive motions. Our computer vision maps skeletal movement to assess ergonomic risks without requiring wearable sensors.
+      {/* ─── Feature Deep Dive 2: Biomechanical Heatmaps ────────────────────── */}
+      <section className="py-16 lg:py-24 border-b border-[#222730]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            {/* Content Details */}
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 border border-[#2d3340] bg-[#12161f] text-[11px] font-mono text-safeglobal uppercase tracking-wider mb-4">
+                <span>MODULE 02 // BIOMECHANICS & HEATMAPS</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mb-4">
+                Ergonomic Risk Scoring & Spatial Workflow Heatmaps
+              </h2>
+
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-normal mb-6">
+                Prevent cumulative musculoskeletal disorders (MSDs) through continuous 24-point markerless skeletal estimation, automatically computing RULA and REBA risk scores across all assembly operations.
               </p>
-              
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0 border border-purple-500/20">
-                    <Activity className="w-6 h-6 text-purple-400" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Posture Risk Scoring (RULA/REBA)</h3>
-                    <p className="text-muted-foreground">Automatically estimate RULA and REBA scores by detecting awkward bending, reaching, and lifting techniques on the assembly line.</p>
-                  </div>
+
+              <div className="space-y-3 font-mono text-xs border-t border-[#222730] pt-4">
+                <div className="p-3 border border-[#222730] bg-[#12161f]">
+                  <p className="font-bold text-neutral-100 uppercase">OBJECTIVE RULA / REBA SCORING</p>
+                  <p className="text-neutral-400 mt-1 font-sans text-xs">
+                    Replaces sample-based ergonomics surveys with 100% continuous joint angle tracking and awkward posture flags.
+                  </p>
                 </div>
-                
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0 border border-amber-500/20">
-                    <TrendingUp className="w-6 h-6 text-amber-400" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Floor Traffic & Heatmap Analytics</h3>
-                    <p className="text-muted-foreground">Generate visual heatmaps of foot traffic to identify congestion points, optimize floor layouts, and reduce wasted movement for better operational efficiency.</p>
-                  </div>
+
+                <div className="p-3 border border-[#222730] bg-[#12161f]">
+                  <p className="font-bold text-neutral-100 uppercase">FLOOR CONGESTION & BOTTLENECK OPTIMIZATION</p>
+                  <p className="text-neutral-400 mt-1 font-sans text-xs">
+                    Aggregates floor traffic dwell times to identify high-density transit bottlenecks and unsafe material handling pathways.
+                  </p>
                 </div>
               </div>
             </div>
-            
-            <div className="relative h-[400px] sm:h-[500px] rounded-3xl overflow-hidden border border-border shadow-2xl shadow-purple-500/10">
-               <img
+
+            {/* Image Viewport */}
+            <div className="lg:col-span-7 border border-[#222730] bg-[#0e1117] p-3">
+              <div className="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-[#222730] text-xs font-mono text-neutral-400">
+                <span className="text-neutral-200 font-semibold uppercase">HEATMAP_ANALYTICS: ASSEMBLY_LINE_A</span>
+                <span className="text-[11px] text-neutral-500">SPATIAL OCCUPANCY MATRIX</span>
+              </div>
+
+              <div className="relative aspect-[16/10] w-full border border-[#222730] bg-[#07090d] overflow-hidden">
+                <img
                   src="/images/ai-heatmaps-analytics.png"
                   alt="Ergonomics and Heatmap Analytics Dashboard"
-                  className="absolute inset-0 w-full h-full object-cover"
-               />
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              <div className="mt-2.5 px-2 flex justify-between items-center text-[11px] font-mono text-neutral-400">
+                <span>FIGURE 2.1 — WORKSTATION OCCUPANCY & STRAIN DENSITY</span>
+                <span className="text-emerald-400 font-semibold">+30.3% EFFICIENCY GAIN</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Vehicle Tracking & Equipment */}
-      <section className="relative py-20 lg:py-24 border-t border-border/50">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1 relative h-[400px] sm:h-[500px] rounded-3xl overflow-hidden border border-border shadow-2xl shadow-cyan-500/10">
-               <img
+      {/* ─── Feature Deep Dive 3: Vehicle Telemetry & Collisions ────────────── */}
+      <section className="py-16 lg:py-24 border-b border-[#222730]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            {/* Image Viewport */}
+            <div className="lg:col-span-7 border border-[#222730] bg-[#0e1117] p-3 order-2 lg:order-1">
+              <div className="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-[#222730] text-xs font-mono text-neutral-400">
+                <span className="text-neutral-200 font-semibold uppercase">WAREHOUSE_TELEMETRY: FLEET_COLLISION_RADAR</span>
+                <span className="text-[11px] text-neutral-500">LIVE AISLE CONFLICT TRACKING</span>
+              </div>
+
+              <div className="relative aspect-[16/10] w-full border border-[#222730] bg-[#07090d] overflow-hidden">
+                <img
                   src="/images/ai-vehicle-tracking.png"
                   alt="Vehicle and Forklift Collision Avoidance Dashboard"
-                  className="absolute inset-0 w-full h-full object-cover"
-               />
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              <div className="mt-2.5 px-2 flex justify-between items-center text-[11px] font-mono text-neutral-400">
+                <span>FIGURE 3.1 — PREDICTIVE TRAJECTORY CONFLICT CONE</span>
+                <span className="text-safeglobal font-semibold">3 NEAR MISSES MITIGATED/HR</span>
+              </div>
             </div>
-            <div className="order-1 lg:order-2">
-              <Badge variant="outline" className="mb-4 text-cyan-400 border-cyan-400/30 bg-cyan-400/10">Logistics & Asset Safety</Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-6">Vehicle & Forklift Tracking <br/> <span className="text-cyan-400">+ Equipment Monitoring</span></h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Industrial vehicles are a leading cause of severe accidents. Safeglobal AI maps vehicle trajectories, speeds, and pedestrian proximity to predict and prevent collisions before they happen.
+
+            {/* Content Details */}
+            <div className="lg:col-span-5 order-1 lg:order-2">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 border border-[#2d3340] bg-[#12161f] text-[11px] font-mono text-safeglobal uppercase tracking-wider mb-4">
+                <span>MODULE 03 // VEHICLE TELEMETRY</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mb-4">
+                Forklift & AGV Trajectory Modeling & Blind-Spot Warning
+              </h2>
+
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-normal mb-6">
+                Warehouse vehicles account for over 35% of fatal industrial impacts. Safeglobal extrapolates 2.5-second forward velocity vectors to warn pedestrians and dispatch speed-reduction signals.
               </p>
-              
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center flex-shrink-0 border border-cyan-500/20">
-                    <Truck className="w-6 h-6 text-cyan-400" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Collision Avoidance Systems</h3>
-                    <p className="text-muted-foreground">Monitor the distance between forklifts, AGVs, and pedestrians. The AI issues predictive warnings when trajectories intersect dangerously.</p>
-                  </div>
+
+              <div className="space-y-3 font-mono text-xs border-t border-[#222730] pt-4">
+                <div className="p-3 border border-[#222730] bg-[#12161f]">
+                  <p className="font-bold text-neutral-100 uppercase">PREDICTIVE CONFLICT RADAR</p>
+                  <p className="text-neutral-400 mt-1 font-sans text-xs">
+                    Computes intersecting movement cones between mobile machinery and blind-spot pedestrian crosswalks.
+                  </p>
                 </div>
-                
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center flex-shrink-0 border border-emerald-500/20">
-                    <Cpu className="w-6 h-6 text-emerald-400" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Visual Anomaly & Equipment Monitoring</h3>
-                    <p className="text-muted-foreground">Perform continuous visual inspections on critical machinery. Detect leaks, physical damage, or abnormal vibrations through computer vision to enable predictive maintenance.</p>
-                  </div>
+
+                <div className="p-3 border border-[#222730] bg-[#12161f]">
+                  <p className="font-bold text-neutral-100 uppercase">DYNAMIC SPEED ENFORCEMENT</p>
+                  <p className="text-neutral-400 mt-1 font-sans text-xs">
+                    Pixel-calibrated spatial speed monitoring with automated beacon strobe warnings whenever limits are exceeded.
+                  </p>
                 </div>
               </div>
             </div>
@@ -237,39 +416,191 @@ export default function AISafetyMonitoringPage() {
         </div>
       </section>
 
-      {/* ─── CTA Section ───────────────────────────────────────────────────── */}
-      <section className="relative py-20 lg:py-28 border-t border-border/50">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-safeglobal/30 to-transparent" />
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="relative p-10 sm:p-14 rounded-3xl border border-safeglobal/20 bg-gradient-to-br from-safeglobal/10 via-card/80 to-cyan-500/5 backdrop-blur-sm overflow-hidden">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-safeglobal/10 rounded-full blur-[100px]" />
-            <div className="relative z-10">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-                Upgrade Your Facility's Vision
+      {/* ─── Vision Engines Matrix ─────────────────────────────────────────── */}
+      <section className="py-16 lg:py-24 border-b border-[#222730]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-4 border-b border-[#222730]">
+            <div>
+              <p className="text-xs font-mono text-safeglobal uppercase tracking-widest">DETECTION MODULES</p>
+              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white mt-1">
+                Core Vision Engines
               </h2>
-              <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
-                Connect your existing cameras to Safeglobal's AI and unlock enterprise-grade safety monitoring, ergonomic analysis, and operational efficiency today.
+            </div>
+            <p className="text-xs font-mono text-neutral-400 mt-2 md:mt-0">
+              6 SPECIALIZED AI MODELS / RUNNING SIMULTANEOUSLY PER STREAM
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visionEngines.map((engine) => (
+              <div
+                key={engine.code}
+                className="border border-[#222730] bg-[#0e1117] hover:border-safeglobal/60 transition-colors duration-200 p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#222730]">
+                    <span className="text-xs font-mono font-bold text-safeglobal">{engine.code}</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 border border-[#2d3340] bg-[#161a22] text-neutral-300 uppercase">
+                      {engine.tag}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-bold uppercase tracking-wide text-white mb-2">
+                    {engine.title}
+                  </h3>
+
+                  <p className="text-xs text-neutral-400 leading-relaxed font-normal mb-6">
+                    {engine.description}
+                  </p>
+
+                  <div className="space-y-2 border-t border-[#1a1f29] pt-4 font-mono text-xs">
+                    {engine.specs.map((spec, i) => (
+                      <div key={i} className="flex justify-between items-start text-[11px]">
+                        <span className="text-neutral-400">{spec.label}:</span>
+                        <span className="text-neutral-200 text-right ml-2 font-medium">{spec.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-3 border-t border-[#222730] text-[11px] font-mono text-neutral-400">
+                  <span className="text-safeglobal font-bold">NOTE: </span>
+                  {engine.highlight}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Technical Architecture & Edge Pipeline ────────────────────────── */}
+      <section id="architecture" className="py-16 lg:py-24 border-b border-[#222730]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 pb-4 border-b border-[#222730]">
+            <p className="text-xs font-mono text-safeglobal uppercase tracking-widest">INFRASTRUCTURE BLUEPRINT</p>
+            <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white mt-1">
+              Edge Pipeline & Hardware Agnostic Topology
+            </h2>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-6">
+            {/* Step 1: Ingestion */}
+            <div className="border border-[#222730] bg-[#0e1117] p-6">
+              <div className="flex items-center gap-2 mb-4 pb-2 border-b border-[#222730]">
+                <Camera className="w-4 h-4 text-safeglobal" />
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">01. INGESTION TIER</h3>
+              </div>
+              <p className="text-xs text-neutral-300 leading-relaxed mb-4">
+                Connects directly to your existing CCTV / NVR infrastructure over IP. No proprietary camera hardware required.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <ul className="space-y-1.5 font-mono text-xs text-neutral-400">
+                <li>• ONVIF Profile S/G/T protocol discovery</li>
+                <li>• Native RTSP & WebRTC multi-casting</li>
+                <li>• 4K, 1080p, 720p adaptive bitstream scaling</li>
+                <li>• Zero modification to physical wiring</li>
+              </ul>
+            </div>
+
+            {/* Step 2: Edge Inference */}
+            <div className="border border-[#222730] bg-[#0e1117] p-6">
+              <div className="flex items-center gap-2 mb-4 pb-2 border-b border-[#222730]">
+                <Server className="w-4 h-4 text-safeglobal" />
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">02. EDGE INFERENCE</h3>
+              </div>
+              <p className="text-xs text-neutral-300 leading-relaxed mb-4">
+                Raw video feeds never leave your local network. Real-time inference runs on compact on-premise edge appliances.
+              </p>
+              <ul className="space-y-1.5 font-mono text-xs text-neutral-400">
+                <li>• NVIDIA TensorRT FP16/INT8 accelerated pipeline</li>
+                <li>• 16 to 128 streams per 2U edge server rack</li>
+                <li>• 100% on-premise local facial de-identification</li>
+                <li>• Local ring-buffer video retention</li>
+              </ul>
+            </div>
+
+            {/* Step 3: Trigger & Relay */}
+            <div className="border border-[#222730] bg-[#0e1117] p-6">
+              <div className="flex items-center gap-2 mb-4 pb-2 border-b border-[#222730]">
+                <Radio className="w-4 h-4 text-safeglobal" />
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">03. ACTUATION & INTEGRATION</h3>
+              </div>
+              <p className="text-xs text-neutral-300 leading-relaxed mb-4">
+                Instant multi-channel actuation. From physical PLC machine interlocks to central EHS dashboard dispatch.
+              </p>
+              <ul className="space-y-1.5 font-mono text-xs text-neutral-400">
+                <li>• Sub-second relay triggers (lights, sirens, turnstiles)</li>
+                <li>• Modbus & OPC-UA PLC industrial integration</li>
+                <li>• Automatic incident packet logging into SAP EHS</li>
+                <li>• Mobile alert dispatch with visual snapshot evidence</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Technical Specifications Table ────────────────────────────────── */}
+      <section className="py-16 lg:py-24 border-b border-[#222730]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 pb-4 border-b border-[#222730]">
+            <p className="text-xs font-mono text-safeglobal uppercase tracking-widest">SYSTEM ARCHITECTURE</p>
+            <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white mt-1">
+              Engineering Specifications
+            </h2>
+          </div>
+
+          <div className="border border-[#222730] bg-[#0e1117] overflow-hidden">
+            <div className="divide-y divide-[#222730]">
+              {techSpecs.map((spec, index) => (
+                <div key={index} className="grid grid-cols-1 md:grid-cols-12 p-4 text-xs font-mono">
+                  <div className="md:col-span-4 text-neutral-400 font-semibold uppercase">
+                    {spec.parameter}
+                  </div>
+                  <div className="md:col-span-8 text-neutral-200 mt-1 md:mt-0">
+                    {spec.specification}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Call to Action / Assessment ──────────────────────────────────── */}
+      <section className="py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="border border-[#222730] bg-[#0e1117] p-8 lg:p-12">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8">
+                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 border border-[#2d3340] bg-[#12161f] text-xs font-mono text-safeglobal uppercase tracking-wider mb-4">
+                  <span>FACILITY READINESS AUDIT</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-white">
+                  Assess Your Camera Infrastructure
+                </h2>
+                <p className="mt-4 text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl">
+                  Our computer vision engineers will audit your existing camera topology, network bandwidth, and high-risk operational zones to provide a precise hardware sizing spec and 48-hour pilot roadmap.
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
                 <Button
                   size="lg"
                   asChild
-                  className="bg-safeglobal hover:bg-safeglobal-dark text-white shadow-xl shadow-safeglobal/25 hover:shadow-safeglobal/35 transition-all gap-2"
+                  className="bg-safeglobal hover:bg-safeglobal-dark text-white rounded-none border border-safeglobal px-6 py-3.5 text-xs font-mono font-semibold uppercase tracking-wider text-center"
                 >
                   <Link href="/contact">
-                    Request AI Assessment
-                    <ArrowRight className="w-4 h-4" />
+                    Schedule Engineering Audit
+                    <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </Button>
                 <Button
                   variant="outline"
                   size="lg"
                   asChild
-                  className="border-border hover:border-safeglobal/50 hover:bg-safeglobal/5 gap-2"
+                  className="border-[#2d3340] bg-[#12161f] text-neutral-300 hover:text-white hover:bg-[#1a202c] rounded-none px-6 py-3.5 text-xs font-mono uppercase tracking-wider text-center"
                 >
                   <Link href="/ehs-ai">
-                    Explore Other Solutions
+                    Explore EHS Solutions
                   </Link>
                 </Button>
               </div>

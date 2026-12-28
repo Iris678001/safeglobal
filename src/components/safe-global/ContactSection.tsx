@@ -62,6 +62,7 @@ export default function ContactSection() {
   const [formState, setFormState] = useState<
     "idle" | "submitting" | "success"
   >("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -75,6 +76,7 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormState("submitting");
+    setErrorMessage(null);
 
     try {
       const res = await fetch("/api/contact", {
@@ -97,9 +99,16 @@ export default function ContactSection() {
           });
         }, 3000);
       } else {
+        const data = await res.json().catch(() => null);
+        setErrorMessage(
+          data?.error || "Unable to send your request. Please try again or email us directly."
+        );
         setFormState("idle");
       }
     } catch {
+      setErrorMessage(
+        "Network error. Please check your connection and try again."
+      );
       setFormState("idle");
     }
   };
@@ -279,14 +288,14 @@ export default function ContactSection() {
                       cx={office.x}
                       cy={office.y}
                       r={office.isHQ ? 1.2 : 0.8}
-                      fill="#2d7a6f"
+                      fill="#dc2626"
                     />
                     {/* Label */}
                     <text
                       x={office.x}
                       y={office.y - 2.5}
                       textAnchor="middle"
-                      fill="#2d7a6f"
+                      fill="#dc2626"
                       fontSize="1.8"
                       fontWeight={office.isHQ ? "600" : "400"}
                       opacity={office.isHQ ? 1 : 0.7}
@@ -469,6 +478,15 @@ export default function ContactSection() {
                       className="bg-background/50 border-border min-h-[120px] resize-none"
                     />
                   </div>
+
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="p-3 border border-red-500/40 bg-red-500/10 text-red-400 text-xs"
+                    >
+                      {errorMessage}
+                    </div>
+                  )}
 
                   <MagneticButton strength={0.3} distance={150} className="w-full">
                     <Button
