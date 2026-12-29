@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 
 const MAX_FIELD_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
+const DEFAULT_TO_EMAIL = "chand.mohamed@safeglobal.world";
+const DEFAULT_FROM_EMAIL = "Safeglobal Contact <onboarding@resend.dev>";
 
 function sanitize(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
@@ -17,18 +18,17 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST || "smtp.gmail.com",
-  port: parseInt(process.env.SMTP_PORT || "587", 10),
-  secure: process.env.SMTP_SECURE === "true", // true for 465, false for other ports
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
-
 export async function POST(request: NextRequest) {
   try {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error("Contact API error: RESEND_API_KEY is not configured.");
+      return NextResponse.json(
+        { error: "Email service is not configured yet. Please contact us directly." },
+        { status: 500 }
+      );
+    }
+
     const body = await request.json();
 
     const firstName = sanitize(body.firstName, MAX_FIELD_LENGTH);
@@ -54,29 +54,45 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const mailOptions = {
-      from:
-        process.env.SMTP_FROM_EMAIL ||
-        process.env.SMTP_USER ||
-        "noreply@safeglobal.world",
-      to: "chand.mohamed@safeglobal.world",
-      replyTo: email,
-      subject: `New Lead: ${firstName} ${lastName} from ${company}`,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p><strong>Company:</strong> ${escapeHtml(company)}</p>
-        <p><strong>Industry:</strong> ${escapeHtml(industry || "N/A")}</p>
-        <p><strong>Employees:</strong> ${escapeHtml(employees || "N/A")}</p>
-        <h3>Message:</h3>
-        <p>${escapeHtml(message).replace(/\n/g, "<br>") || "No message provided."}</p>
-        <hr />
-        <small>Submitted at: ${new Date().toISOString()}</small>
-      `,
-    };
+    const toEmail = process.env.CONTACT_TO_EMAIL || DEFAULT_TO_EMAIL;
+    const fromEmail = process.env.RESEND_FROM_EMAIL || DEFAULT_FROM_EMAIL;
 
-    await transporter.sendMail(mailOptions);
+    const html = `
+      <h2>New Contact Form Submission</h2>
+      <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+      <p><strong>Company:</strong> ${escapeHtml(company)}</p>
+      <p><strong>Industry:</strong> ${escapeHtml(industry || "N/A")}</p>
+      <p><strong>Employees:</strong> ${escapeHtml(employees || "N/A")}</p>
+      <h3>Message:</h3>
+      <p>${escapeHtml(message).replace(/\n/g, "<br>") || "No message provided."}</p>
+      <hr />
+      <small>Submitted at: ${new Date().toISOString()}</small>
+    `;
+
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [toEmail],
+        reply_to: email,
+        subject: `New Lead: ${firstName} ${lastName} from ${company}`,
+        html,
+      }),
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text().catch(() => "");
+      console.error("Resend API error:", res.status, errorText);
+      return NextResponse.json(
+        { error: "Failed to send message. Please try again later." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json(
       {
